@@ -114,9 +114,15 @@ The default bridge profile is intentionally quiet while preserving existing cont
 - Wi-Fi, uptime and ESPHome version appear as **diagnostic** entities, rather than regular operating controls.
 - The optional Developer Mode select is a **disabled-by-default diagnostic** HA entity, not deleted.
 - The eight rarely changed ventilation-level calibration numbers are marked **configuration** entities and update every **30 seconds** instead of 5; manual changes might take up to 30 s to appear in HA.
-- Fan speed, Climate, temperature measurements, the physical ComfoSense panel, API, OTA and the web server retain their existing functions and polling.
+- Fan speed, Climate, temperature measurements, the physical ComfoSense panel, and OTA retain their existing functions and polling. The native API now requires encryption; the standalone HTTP web server is removed.
 
-**Rollout caution:** the previous on-device firmware is still the proven baseline. CI only verifies that the optimized firmware compiles; after a new OTA installation, confirm both directions on the **actual ComfoSense display** and make sure no `COMM ERROR` appears.
+**Rollout caution:** CI verifies compilation, not physical operation. After any OTA installation, confirm both directions on the **actual ComfoSense display** and make sure no `COMM ERROR` appears.
+
+## Secure local deployment (November 2026)
+
+The default proxy configuration now requires native API encryption, retains authenticated OTA and a password-protected recovery AP, and removes the standalone HTTP web server. Configure your own Wi-Fi (preferably a dedicated IoT network), not a hardcoded network or address. Permit HA to reach TCP 6053 and allow TCP 3232 only from an administrative host during maintenance. See [security notes](SECURITY.md) for migration and recovery.
+
+On 2026-11-30 the owner tested a corresponding locally compiled ESPHome 2026.6.5 firmware on an isolated IoT network: bidirectional fan-speed control, HA availability, manual override and restoration of the original speed passed; the HA registry retained all 96 entries with zero differences. Administrative OTA connectivity was verified during maintenance and blocked afterward. Full automatic scheduling, recovery AP operation and complete isolation were not exhaustively tested. These results refer to the owner's local build, not a byte-identical public binary.
 
 ## Device compatibility
 

@@ -29,7 +29,7 @@ Use [TESTING.md](TESTING.md). Verify the real ComfoSense display, not merely HA'
 
 ## Credentials and local security
 
-The baseline uses secret placeholders for Wi-Fi, fallback access point and OTA password. See [../SECURITY.md](../SECURITY.md) before deployment. API encryption is not enabled in the sample; use a trusted LAN or secure it for your environment.
+The proxy requires a unique native API encryption key (32 random bytes, Base64 encoded). Generate one with `py -3 -c "import secrets,base64; print(base64.b64encode(secrets.token_bytes(32)).decode())"` and store it privately as `api_encryption_key` in `secrets.yaml`. Never use the CI example key. Wi-Fi, OTA and recovery AP passwords must also be replaced. The standalone HTTP web server is removed. See [../SECURITY.md](../SECURITY.md) for existing-device migration, firewall rules and recovery.
 
 ## Quiet production configuration
 

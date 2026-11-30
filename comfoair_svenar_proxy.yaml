@@ -55,17 +55,16 @@ logger:
   level: WARN
   baud_rate: 0
 
-# Enable Home Assistant API
+# Encrypted native Home Assistant API
 api:
   port: 6053
   reboot_timeout: 0s
+  encryption:
+    key: !secret api_encryption_key
 
 ota:
   - platform: esphome
     password: !secret ota_password
-
-web_server:
-  version: 3
 
 output:
   - platform: gpio

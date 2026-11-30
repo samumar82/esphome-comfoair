@@ -35,3 +35,9 @@ The assembled firmware used in the real installation **was compiled on its owner
 - Ensure ESPHome warnings/errors can still be retrieved. Continuous hex dumps should be absent.
 - Calibration number updates in HA can take **up to 30 s**; this is intentional and is distinct from fan speed.
 - No new physical-device results are claimed until this release is installed and tested.
+
+## Secure deployment regression (2026-11-30)
+
+The owner reported successful OTA and reconnection on the IoT network, HA availability, fan-speed changes from both the physical ComfoSense and HA, a working manual override, and restoration of the original speed. All 96 HA registry entries were preserved with zero differences. The administrative OTA connection worked during maintenance and failed after the firewall exception was disabled. The corresponding local firmware removed the trusted Wi-Fi fallback and standalone web server and retained API encryption. The recovery AP, full automation priority/expiry matrix and comprehensive network isolation remain unverified. These are local hardware results, not a byte-for-byte verification of this public repository build.
+
+When testing, ensure an HA automation is not immediately overwriting a manual fan command; temporarily isolating that automation can distinguish arbitration issues from serial proxy faults.
